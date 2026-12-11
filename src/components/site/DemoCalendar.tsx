@@ -5,6 +5,8 @@ import Cal, { getCalApi } from "@calcom/embed-react";
    the same calendar under the film; /request-access keeps its own copy, untouched.
    fit (used on /film): full width, no background, and none of the fixed heights below, so
    Cal.com sizes the calendar to its content at every width instead of leaving empty space. */
+/* Uses the separate "Book a demo (15 min)" Cal.com link (Aaron, Dec 11), so his personal
+   15mindemo-copy link (LinkedIn etc.) keeps its own name. Same availability. */
 const DemoCalendar = ({ fit = false }: { fit?: boolean }) => {
   useEffect(() => {
     (async function () {
@@ -90,7 +92,7 @@ const DemoCalendar = ({ fit = false }: { fit?: boolean }) => {
       }}>
         {/* Cal.com React Embed */}
         <Cal
-          calLink="aaron-burlacoff-willow/15mindemo-copy"
+          calLink="aaron-burlacoff-willow/book-a-demo"
           style={{ width: "100%", height: "100%", overflow: "auto", margin: "0", padding: "0" }}
           config={{
             layout: "month_view",
