@@ -2,8 +2,8 @@ import React from "react";
 import { PageShell, usePageMeta } from "@/components/site/blocks";
 import DemoCalendar from "@/components/site/DemoCalendar";
 
-/* /film: the "Welcome to Willow" film (Aaron, Dec 11). The site's nav and footer, the heading,
-   the film, then the demo booking calendar right under it (Aaron, Dec 11). Linked only from the footer (Resources →
+/* /film: the "Welcome to Willow" film (Aaron, Dec 11). The site's nav and footer, the film with
+   no heading over it, then the demo booking calendar right under it (Aaron, Dec 11). Linked only from the footer (Resources →
    Demo), kept out of search (film.html's robots tag and vercel.json's X-Robots-Tag), and
    film.html gives the link its own preview picture. HEVC 1080p where the browser plays it,
    otherwise H.264 720p; both files are index-first so playback starts before the download ends.
@@ -19,16 +19,10 @@ const FilmPage = () => {
     <PageShell>
       <div className="pb-20 pt-12 md:pb-28 md:pt-16">
         <div className="container mx-auto max-w-6xl px-5 md:px-8">
-          <section className="enter mx-auto max-w-2xl text-center">
-            <h1 className="font-heading text-[2rem] font-light text-[#222222] sm:text-[2.5rem]" style={{ lineHeight: 1.15, letterSpacing: "-0.01em", textWrap: "balance" }}>
-              Welcome to Willow
-            </h1>
-            <p className="mx-auto mt-4 max-w-xl text-[16px] text-gray-500 md:text-[17px]" style={{ lineHeight: 1.6, textWrap: "balance" }}>
-              How Willow keeps every plan current and your firm at the center, long after the signing.
-            </p>
-          </section>
+          {/* No visible heading: the film speaks for itself (Aaron, Dec 11). Screen readers still get one. */}
+          <h1 className="sr-only">Welcome to Willow</h1>
 
-          <div className="enter mt-10 overflow-hidden rounded-xl border border-gray-200 bg-[#0C7370] shadow-[0_4px_12px_rgba(0,0,0,0.06)] md:mt-12">
+          <div className="enter overflow-hidden rounded-xl border border-gray-200 bg-[#0C7370] shadow-[0_4px_12px_rgba(0,0,0,0.06)] md:mt-12">
             <video
               className="block aspect-video w-full"
               controls
