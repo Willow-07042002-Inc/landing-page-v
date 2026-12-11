@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
 
-/* Aaron's Cal.com demo booking calendar, as it was on /request-access, moved here (Dec 11) so
-   /film can show the same calendar under the film. Behaviour and sizes are unchanged.
+/* Aaron's Cal.com demo booking calendar, copied from /request-access (Dec 11) so /film can show
+   the same calendar under the film; /request-access keeps its own copy, untouched.
    fit (used on /film): full width, no background, and none of the fixed heights below, so
    Cal.com sizes the calendar to its content at every width instead of leaving empty space. */
 const DemoCalendar = ({ fit = false }: { fit?: boolean }) => {
