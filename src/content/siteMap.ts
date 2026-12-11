@@ -121,6 +121,9 @@ export const FOOTER_COLUMNS: NavColumn[] = [
       { label: "Legislation by state", to: "/legislation-by-state" },
       { label: "Willow in the news", to: "/news" },
       { label: "Requesting documents", to: "/request-documents" },
+      // Footer only, not the header menu (Aaron, Dec 11). href, not to: /film is a standalone
+      // page (public/film/index.html), so it needs a full page load rather than a router link.
+      { label: "Demo video", href: "/film" },
     ],
   },
   {
