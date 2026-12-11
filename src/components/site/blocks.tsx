@@ -34,14 +34,14 @@ export const usePageMeta = (title: string, description: string) => {
   }, [title, description]);
 };
 
-export const PageShell = ({ children, quotes = false }: { children: React.ReactNode; quotes?: boolean }) => (
+export const PageShell = ({ children, quotes = false, footerCta = true }: { children: React.ReactNode; quotes?: boolean; footerCta?: boolean }) => (
   <div className="flex min-h-screen flex-col bg-[#F8FAFC]" style={{ color: INK }}>
     <Navbar />
     <main id="main" className="flex-1 pt-16">
       {children}
       {quotes && <AttorneyQuotes />}
     </main>
-    <Footer />
+    <Footer cta={footerCta} />
   </div>
 );
 

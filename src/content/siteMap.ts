@@ -121,6 +121,7 @@ export const FOOTER_COLUMNS: NavColumn[] = [
       { label: "Legislation by state", to: "/legislation-by-state" },
       { label: "Willow in the news", to: "/news" },
       { label: "Requesting documents", to: "/request-documents" },
+      { label: "Demo", to: "/film" }, // footer only, not the header menu (Aaron, Dec 11)
     ],
   },
   {
