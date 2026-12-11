@@ -3,13 +3,13 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import type { Plugin } from "vite";
 
-// /film is a standalone page (public/film/index.html), not a React route. vercel.json
-// rewrites /film to it in production; this does the same on the local dev server.
+// /film is served from film.html (the app's shell with the film's own title and link-preview
+// picture). vercel.json rewrites /film to it in production; this does the same in dev.
 const filmPage = (): Plugin => ({
   name: "film-page",
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {
-      if (req.url && /^\/film\/?(\?.*)?$/.test(req.url)) req.url = "/film/index.html";
+      if (req.url && /^\/film\/?(\?.*)?$/.test(req.url)) req.url = "/film.html";
       next();
     });
   },
@@ -34,6 +34,11 @@ export default defineConfig({
     react(),
     filmPage(),
   ],
+  build: {
+    rollupOptions: {
+      input: { main: path.resolve(__dirname, "index.html"), film: path.resolve(__dirname, "film.html") },
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

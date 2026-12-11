@@ -26,6 +26,7 @@ const DevScreens = React.lazy(() => import("./pages/DevScreens"));
 const FilmReview = React.lazy(() => import("./pages/FilmReview"));
 import NewsPage from "./pages/NewsPage";
 import ContactPage from "./pages/site/ContactPage";
+import FilmPage from "./pages/site/FilmPage";
 const RegulatoryLibraryPage = React.lazy(() => import("./pages/RegulatoryLibraryPage"));
 import StateDetailPage from "./pages/StateDetailPage";
 import RequestAccess from "./pages/RequestAccess";
@@ -76,6 +77,7 @@ const App = () => (
           <Route path="/solutions/agents" element={<Navigate to="/solutions/their-team#agents" replace />} />
           <Route path="/legal" element={<LegalCenterPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/film" element={<FilmPage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/legislation-by-state" element={<React.Suspense fallback={null}><RegulatoryLibraryPage /></React.Suspense>} />
           <Route path="/legislation-by-state/:slug" element={<StateDetailPage />} />
