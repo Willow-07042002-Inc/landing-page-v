@@ -1,7 +1,11 @@
 {
   "rewrites": [
     {
-      "source": "/film/?",
+      "source": "/film",
+      "destination": "/film/index.html"
+    },
+    {
+      "source": "/film/",
       "destination": "/film/index.html"
     },
     {
@@ -17,7 +21,16 @@
   ],
   "headers": [
     {
-      "source": "/film(.*)",
+      "source": "/film",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/film/:path*",
       "headers": [
         {
           "key": "X-Robots-Tag",
