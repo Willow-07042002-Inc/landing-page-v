@@ -26,9 +26,12 @@ const FooterLink = ({ l }: { l: NavLink }) =>
     </a>
   );
 
-const Footer = () => (
+/* cta={false} drops the "See Willow with your own practice" band, for a page that already
+   ends on the booking calendar (/film) */
+const Footer = ({ cta = true }: { cta?: boolean }) => (
   <footer className="bg-[#0B5755] text-white">
     <div className="mx-auto max-w-7xl px-5 pb-10 pt-14 md:px-8 md:pt-16">
+      {cta && (
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-heading text-[1.625rem] font-light leading-snug text-white md:text-[1.875rem]" style={{ textWrap: "balance" }}>
           See Willow with your own practice.
@@ -40,8 +43,9 @@ const Footer = () => (
           Request a demo
         </Link>
       </div>
+      )}
 
-      <div className="mt-12 grid gap-12 border-t border-white/15 pt-14 md:mt-14 lg:grid-cols-[1fr_2.6fr]">
+      <div className={cta ? "mt-12 grid gap-12 border-t border-white/15 pt-14 md:mt-14 lg:grid-cols-[1fr_2.6fr]" : "grid gap-12 lg:grid-cols-[1fr_2.6fr]"}>
         <div className="max-w-sm">
           <img
             src="/lovable-uploads/0f8b3b1d-f883-4294-a922-15b61c180de1.png"

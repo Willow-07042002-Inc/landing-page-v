@@ -2,8 +2,10 @@ import { useEffect } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
 
 /* Aaron's Cal.com demo booking calendar, as it was on /request-access, moved here (Dec 11) so
-   /film can show the same calendar under the film. Behaviour and sizes are unchanged. */
-const DemoCalendar = () => {
+   /film can show the same calendar under the film. Behaviour and sizes are unchanged.
+   fit (used on /film): full width, no background, and none of the fixed heights below, so
+   Cal.com sizes the calendar to its content at every width instead of leaving empty space. */
+const DemoCalendar = ({ fit = false }: { fit?: boolean }) => {
   useEffect(() => {
     (async function () {
       const cal = await getCalApi();
@@ -83,7 +85,7 @@ const DemoCalendar = () => {
   return (
     <>
       {/* Calendar */}
-      <div className="max-w-4xl mx-auto bg-[#FCFCFD] overflow-visible rounded-xl cal-booking-container" style={{ 
+      <div className={fit ? "w-full overflow-visible cal-booking-container" : "max-w-4xl mx-auto bg-[#FCFCFD] overflow-visible rounded-xl cal-booking-container"} style={{ 
         border: 'none' 
       }}>
         {/* Cal.com React Embed */}
@@ -96,7 +98,7 @@ const DemoCalendar = () => {
           }}
         />
       </div>
-      <style>{`
+      {!fit && <style>{`
       .cal-booking-container {
         height: 500px;
         max-height: 60vh;
@@ -180,7 +182,7 @@ const DemoCalendar = () => {
           overflow: visible !important;
         }
       }
-      `}</style>
+      `}</style>}
     </>
   );
 };
