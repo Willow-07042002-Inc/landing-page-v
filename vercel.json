@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/film/?",
+      "destination": "/film/index.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
@@ -9,6 +13,17 @@
     {
       "path": "/api/cron/founding-100-digest",
       "schedule": "0 1 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/film(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  willow-inc.com/film: the "Welcome to Willow" film, for people Aaron sends the link to (Dec 11 2026).
+  Unlisted on purpose: no menu or footer link points here, it is not in a sitemap, and both this
+  meta tag and the X-Robots-Tag header in vercel.json keep it out of search results. Anyone who has
+  the link can watch.
+  A standalone page rather than a React route so link previews (iMessage, email, LinkedIn) show the
+  film's own title and picture; those previewers read the HTML and never run the app's JavaScript.
+  The film plays in HEVC where the browser supports it (Safari, most Chrome/Edge), else H.264.
+  Both are cut from the 1080p master by willow/_planning/welcome-film/tools/film-mux.swift.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Willow</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="A two-minute film on how Willow keeps estate plans current and your firm at the center, long after the signing." />
+
+  <meta property="og:title" content="Welcome to Willow" />
+  <meta property="og:description" content="A two-minute film on how Willow keeps estate plans current and your firm at the center, long after the signing." />
+  <meta property="og:type" content="video.other" />
+  <meta property="og:url" content="https://www.willow-inc.com/film" />
+  <meta property="og:site_name" content="Willow" />
+  <meta property="og:image" content="https://www.willow-inc.com/film/welcome-to-willow-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Welcome to Willow" />
+  <meta name="twitter:description" content="A two-minute film on how Willow keeps estate plans current and your firm at the center, long after the signing." />
+  <meta name="twitter:image" content="https://www.willow-inc.com/film/welcome-to-willow-og.jpg" />
+
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <style>
+    @font-face { font-family: 'Inter'; src: url('/fonts/inter-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: 'Merriweather'; src: url('/fonts/merriweather-latin.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+    @font-face { font-family: 'Pacifico'; src: url('/fonts/pacifico-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh; display: flex; flex-direction: column;
+      background: #F8FAFC; color: #0B1220;
+      font-family: Inter, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { padding: 22px 40px; }
+    .logo { font-family: Pacifico, cursive; font-size: 30px; line-height: 1; color: #128F8B; text-decoration: none; }
+    main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; }
+    h1 {
+      font-family: Merriweather, Georgia, serif; font-weight: 700; letter-spacing: -0.01em;
+      font-size: clamp(30px, 4.2vw, 46px); line-height: 1.15; margin: 0 0 14px; text-align: center;
+    }
+    .lede { margin: 0 auto 36px; max-width: 560px; text-align: center; font-size: 17px; line-height: 1.55; color: #64748B; }
+    .film {
+      position: relative; aspect-ratio: 16 / 9; width: 100%;
+      border-radius: 12px; overflow: hidden; background: #0C7370;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); border: 1px solid #E2E8F0;
+    }
+    .film video { display: block; width: 100%; height: 100%; }
+    .actions { display: flex; justify-content: center; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px;
+      border-radius: 6px; font-size: 16px; font-weight: 500; text-decoration: none; transition: background-color .2s, color .2s;
+    }
+    .btn-primary { background: #128F8B; color: #fff; }
+    .btn-primary:hover { background: #0C7370; }
+    .btn-secondary { border: 1px solid #222; color: #222; }
+    .btn-secondary:hover { background: #222; color: #fff; }
+    footer { padding: 24px 40px 32px; font-size: 13px; color: #64748B; text-align: center; }
+    @media (max-width: 640px) {
+      header { padding: 18px 20px; }
+      main { padding: 16px 16px 48px; }
+      .lede { font-size: 16px; margin-bottom: 24px; }
+      .film { border-radius: 8px; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header><a class="logo" href="/" aria-label="Willow home">Willow</a></header>
+
+  <main>
+    <h1>Welcome to Willow</h1>
+    <p class="lede">How Willow keeps every plan current and your firm at the center, long after the signing.</p>
+
+    <div class="film">
+      <video controls playsinline preload="metadata" poster="/film/welcome-to-willow-poster.jpg" aria-label="Welcome to Willow, a two-minute film">
+        <source src="/film/welcome-to-willow-hevc.mp4" type='video/mp4; codecs="hvc1"' />
+        <source src="/film/welcome-to-willow-h264.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/request-access">Request a demo</a>
+      <a class="btn btn-secondary" href="/">Visit willow-inc.com</a>
+    </div>
+  </main>
+
+  <footer>&copy; 2026 Willow</footer>
+</body>
+</html>
