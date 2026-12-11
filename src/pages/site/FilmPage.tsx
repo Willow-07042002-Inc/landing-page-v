@@ -6,8 +6,9 @@ import DemoCalendar from "@/components/site/DemoCalendar";
    no heading over it, then the demo booking calendar right under it (Aaron, Dec 11). Linked only from the footer (Resources →
    Demo), kept out of search (film.html's robots tag and vercel.json's X-Robots-Tag), and
    film.html gives the link its own preview picture. HEVC 1080p where the browser plays it,
-   otherwise H.264 720p; both files are index-first so playback starts before the download ends.
-   Cut from the 1080p master by willow/_planning/welcome-film/tools/film-mux.swift. */
+   otherwise H.264 1080p; both files are index-first so playback starts before the download ends.
+   Encoded from the final Dec 10 frames (review/frames/_film-hq, the cut on the Canva link) by
+   willow/_planning/welcome-film/tools/film-mux.swift. */
 
 const FilmPage = () => {
   usePageMeta(
